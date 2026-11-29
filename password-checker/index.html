@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Checker</title>
+  <style>
+    :root { --bg:#f3f6fb; --card:#fff; --text:#0f172a; --muted:#5b6678; --border:#e2e8f0; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --card:#141f36; --text:#e8eefc; --muted:#9aa8c2; --border:#22314f; } }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:20px; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--text); }
+    .box { width:min(480px,100%); background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,.1); }
+    h1 { margin:0 0 4px; font-size:1.4rem; } p.sub { margin:0 0 18px; color:var(--muted); font-size:.92rem; }
+    .field { display:flex; gap:8px; }
+    input { flex:1; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:transparent; color:inherit; font-size:1rem; }
+    button { padding:0 14px; border-radius:10px; border:1px solid var(--border); background:transparent; color:inherit; cursor:pointer; }
+    .meter { height:10px; background:var(--border); border-radius:10px; margin:16px 0 6px; overflow:hidden; }
+    .meter div { height:100%; width:0; border-radius:10px; transition:width .3s, background .3s; }
+    #label { font-weight:700; } ul { padding-left:18px; color:var(--muted); font-size:.92rem; }
+    a { color:#2563eb; } .back { display:inline-block; margin-top:14px; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>🔐 Password Strength Checker</h1>
+    <p class="sub">Runs entirely in your browser. Nothing you type is stored or sent anywhere.</p>
+    <div class="field">
+      <input id="pw" type="password" placeholder="Type a password to test" autocomplete="off" />
+      <button id="show" type="button" aria-label="Show or hide password">👁</button>
+    </div>
+    <div class="meter"><div id="bar"></div></div>
+    <div id="label">Start typing…</div>
+    <ul id="tips"></ul>
+    <a class="back" href="../index.html">← Back to portfolio</a>
+  </main>
+  <script>
+    const pw = document.getElementById('pw'), bar = document.getElementById('bar'),
+          label = document.getElementById('label'), tips = document.getElementById('tips');
+    const COMMON = ['password','123456','qwerty','abc123','letmein','welcome','admin','iloveyou','111111','000000','login','passw0rd'];
+    const levels = [
+      { name:'Very weak', color:'#ef4444' }, { name:'Weak', color:'#f97316' },
+      { name:'Fair', color:'#eab308' }, { name:'Strong', color:'#22c55e' },
+      { name:'Very strong', color:'#10b981' }
+    ];
+
+    function check(p) {
+      if (!p) return { score:-1, tips:[] };
+      const t = [];
+      let pts = 0;
+      if (p.length >= 8) pts++; else t.push('Use at least 8 characters.');
+      if (p.length >= 12) pts++; else if (p.length >= 8) t.push('12 or more characters is much safer.');
+      const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(r => r.test(p)).length;
+      if (kinds >= 3) pts++; else t.push('Mix uppercase, lowercase, numbers and symbols.');
+      if (kinds === 4 && p.length >= 12) pts++;
+      const lower = p.toLowerCase();
+      if (COMMON.some(c => lower.includes(c))) { pts = Math.min(pts, 1); t.push('Avoid common words like "password" or "123456".'); }
+      if (/(.)\1{2,}/.test(p)) { pts = Math.max(0, pts - 1); t.push('Avoid repeating the same character (aaa, 111).'); }
+      if (/(0123|1234|2345|3456|abcd|qwer)/i.test(p)) { pts = Math.max(0, pts - 1); t.push('Avoid simple sequences like 1234 or abcd.'); }
+      return { score: Math.max(0, Math.min(4, pts)), tips: t };
+    }
+
+    pw.addEventListener('input', () => {
+      const r = check(pw.value);
+      tips.innerHTML = '';
+      if (r.score < 0) { bar.style.width = '0'; label.textContent = 'Start typing…'; return; }
+      const lv = levels[r.score];
+      bar.style.width = ((r.score + 1) * 20) + '%';
+      bar.style.background = lv.color;
+      label.textContent = lv.name; label.style.color = lv.color;
+      r.tips.forEach(x => { const li = document.createElement('li'); li.textContent = x; tips.appendChild(li); });
+    });
+    document.getElementById('show').addEventListener('click', () => {
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+  </script>
+</body>
+</html>
