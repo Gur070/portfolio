@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Gurpreet Singh Sidhu – B.Tech CSE student at Guru Nanak Dev Engineering College." />
+  <title>Gurpreet Singh Sidhu | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <a href="#home" class="logo">GS<span>.</span></a>
+    <nav id="menu">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="themeToggle" aria-label="Toggle dark/light mode">🌙</button>
+      <button id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">👋 Hello, I'm</p>
+          <h1>Gurpreet Singh Sidhu</h1>
+          <h2 class="typing">I'm a <span id="typed"></span><span class="cursor">|</span></h2>
+          <p class="lead">Third-year B.Tech CSE student at Guru Nanak Dev Engineering College, learning Cyber Security and AI by building small, practical projects.</p>
+          <div class="btns">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="resume.pdf" download class="btn ghost">Download Resume</a>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/Gur070" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/GurpreetSinghSidhu" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <div class="avatar reveal">
+          <div class="avatar-ring"><span>GS</span></div>
+          <!-- To use your photo, replace the line above with:
+               <div class="avatar-ring"><img src="assets/photo.jpg" alt="Gurpreet Singh Sidhu" /></div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="title reveal">About Me</h2>
+        <div class="about-grid reveal">
+          <p>I'm Gurpreet, a third-year B.Tech Computer Science student at <strong>Guru Nanak Dev Engineering College</strong>. I'm studying Cyber Security and I like understanding how systems work and how they get protected. I'm also exploring AI tools through the CK Tech Hub "AI for Everyone" program. I learn by building, and I'm looking for internships and projects where I can grow.</p>
+          <ul class="facts">
+            <li><b>College:</b> GNDEC</li>
+            <li><b>Location:</b> Ludhiana, Punjab, India</li>
+            <li><b>Email:</b> gurpreetsinghsidhu707@gmail.com</li>
+            <li><b>Interests:</b> Cyber Security, AI, Web Dev</li>
+            <li><b>Status:</b> Open to internships</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">Education</h2>
+        <div class="timeline">
+          <div class="item reveal">
+            <span class="date">2024 – 2028</span>
+            <h3>B.Tech, Computer Science & Engineering</h3>
+            <p>Guru Nanak Dev Engineering College, Ludhiana · Currently in 3rd year</p>
+          </div>
+          <div class="item reveal">
+            <span class="date">2024</span>
+            <h3>Class XII (CBSE)</h3>
+            <p>Sacred Heart Convent School, Jagraon, Ludhiana, Punjab · 78%</p>
+          </div>
+          <div class="item reveal">
+            <span class="date">2022</span>
+            <h3>Class X (CBSE)</h3>
+            <p>Sacred Heart Convent School, Jagraon, Ludhiana, Punjab · 89%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="title reveal">Skills</h2>
+        <div class="skill-grid">
+          <div class="card reveal">
+            <h3>Programming</h3>
+            <div class="bar"><label>Python</label><i data-w="65"></i></div>
+            <div class="bar"><label>C / C++</label><i data-w="60"></i></div>
+            <div class="bar"><label>JavaScript</label><i data-w="50"></i></div>
+          </div>
+          <div class="card reveal">
+            <h3>Web</h3>
+            <div class="bar"><label>HTML & CSS</label><i data-w="70"></i></div>
+            <div class="bar"><label>Responsive Design</label><i data-w="60"></i></div>
+            <div class="bar"><label>Git & GitHub</label><i data-w="55"></i></div>
+          </div>
+          <div class="card reveal">
+            <h3>Cyber Security</h3>
+            <div class="bar"><label>Networking Basics</label><i data-w="55"></i></div>
+            <div class="bar"><label>Linux Command Line</label><i data-w="50"></i></div>
+            <div class="bar"><label>Web Security (OWASP Top 10)</label><i data-w="40"></i></div>
+          </div>
+          <div class="card reveal">
+            <h3>AI Tools</h3>
+            <div class="bar"><label>Prompt Engineering</label><i data-w="60"></i></div>
+            <div class="bar"><label>AI-assisted Development</label><i data-w="55"></i></div>
+            <div class="bar"><label>AI Workflows</label><i data-w="40"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">Experience</h2>
+        <div class="timeline">
+          <div class="item reveal">
+            <span class="date">2026 – Present</span>
+            <h3>Learner · CK Tech Hub – AI for Everyone</h3>
+            <p>Hands-on program covering AI tools, workflows and building projects with AI assistance. This portfolio is Project 1.</p>
+          </div>
+          <div class="item reveal">
+            <span class="date">2024 – Present</span>
+            <h3>Academic & self-driven projects</h3>
+            <p>Building small security and web tools to practise what I learn in class. Actively looking for my first internship.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="title reveal">Projects</h2>
+        <div class="proj-grid">
+          <article class="card proj reveal">
+            <div class="tag">Web</div>
+            <h3>Personal Portfolio</h3>
+            <p>This responsive portfolio with dark/light mode, animations and a working contact form, built with plain HTML, CSS and JavaScript.</p>
+            <div class="stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <div class="links"><a href="https://github.com/Gur070/portfolio" target="_blank" rel="noopener">Code</a></div>
+          </article>
+          <article class="card proj reveal">
+            <div class="tag">Security</div>
+            <h3>Password Strength Checker</h3>
+            <p>Rates a password as you type, checks length, character variety and common patterns, and explains how to improve it. Runs fully in the browser; nothing is sent anywhere.</p>
+            <div class="stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            <div class="links"><a href="password-checker/index.html">Live</a><a href="https://github.com/Gur070/portfolio/tree/main/password-checker" target="_blank" rel="noopener">Code</a></div>
+          </article>
+          <article class="card proj reveal">
+            <div class="tag">Security</div>
+            <h3>Simple Port Scanner</h3>
+            <p>A small Python TCP connect scanner for learning how open ports and services work. Intended only for your own machine or lab systems.</p>
+            <div class="stack"><span>Python</span><span>Sockets</span></div>
+            <div class="links"><a href="https://github.com/Gur070/portfolio/blob/main/tools/port_scanner.py" target="_blank" rel="noopener">Code</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">Certifications</h2>
+        <div class="chip-grid">
+          <div class="chip reveal">🎓 AI for Everyone · CK Tech Hub (in progress)</div>
+          <!-- Add each certificate you earn as another <div class="chip reveal">🔐 Name · Issuer</div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2 class="title reveal">Achievements</h2>
+        <div class="stats">
+          <div class="stat reveal"><b data-count="3">0</b><span>Projects built</span></div>
+          <div class="stat reveal"><b data-count="1">0</b><span>Course in progress</span></div>
+          <!-- Add real ones: hackathons, college events, CTF ranks, scholarships, clubs -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (optional) -->
+    <section id="services" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">What I Can Help With</h2>
+        <div class="proj-grid">
+          <div class="card reveal"><h3>🌐 Web Pages</h3><p>Clean, responsive pages for students, clubs and small projects.</p></div>
+          <div class="card reveal"><h3>🛡️ Security Basics</h3><p>Password hygiene, safe-browsing tips and basic awareness material.</p></div>
+          <div class="card reveal"><h3>🤖 AI Automation</h3><p>Simple AI-assisted workflows that save time on repetitive tasks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="section">
+      <div class="container center reveal">
+        <h2 class="title">Resume</h2>
+        <p>Want the full picture? Grab my resume.</p>
+        <a href="resume.pdf" download class="btn primary">⬇ Download Resume (PDF)</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS: optional, left out until you have real quotes from a teacher, mentor or teammate. -->
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2 class="title reveal">Contact</h2>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p>Have an opportunity or an idea? Send me a message.</p>
+            <p>📧 gurpreetsinghsidhu707@gmail.com</p>
+            <p>📍 Ludhiana, Punjab, India</p>
+          </div>
+          <form id="contactForm" class="card reveal">
+            <input type="text" id="cName" placeholder="Your name" required />
+            <input type="email" id="cEmail" placeholder="Your email" required />
+            <textarea id="cMsg" rows="4" placeholder="Your message" required></textarea>
+            <button class="btn primary" type="submit">Send Message</button>
+            <p id="formNote" class="note"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© <span id="year"></span> Gurpreet Singh Sidhu. Built with HTML, CSS & JS.</p>
+    <div class="socials">
+      <a href="https://github.com/Gur070" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/GurpreetSinghSidhu" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:gurpreetsinghsidhu707@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
